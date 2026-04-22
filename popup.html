@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>YT Subscriptions Most Relevant Hider</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <p class="eyebrow">YouTube subscriptions</p>
+      <h1>Hide "Most relevant"</h1>
+      <label class="toggle" for="enabled-toggle">
+        <span class="toggle-copy">
+          <span class="toggle-label">Extension enabled</span>
+          <span class="toggle-description">Show or hide the subscriptions section filter.</span>
+        </span>
+        <input id="enabled-toggle" type="checkbox" role="switch">
+      </label>
+      <p class="status" id="status-text">Loading...</p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

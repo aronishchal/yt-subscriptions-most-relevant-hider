@@ -3,6 +3,13 @@
   "name": "YT Subscriptions Most Relevant Hider",
   "version": "1.0.0",
   "description": "Hides the 'Most relevant' section on the YouTube subscriptions page.",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_title": "YT Subscriptions Most Relevant Hider",
+    "default_popup": "popup.html"
+  },
   "content_scripts": [
     {
       "matches": [

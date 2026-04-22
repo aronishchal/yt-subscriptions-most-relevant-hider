@@ -10,10 +10,12 @@ A small Chrome extension that hides the **Most relevant** section on the YouTube
 4. Select this folder:
 
    `~/GitHub/yt-subscriptions-most-relevant-hider`
+5. Click the extension icon in Chrome to turn the hiding behavior on or off.
 
 ## How it works
 
 - Runs a content script on YouTube pages.
+- Stores an on/off toggle with Chrome sync storage.
 - Detects when you are on `/feed/subscriptions`.
 - Watches for YouTube's client-side navigation and lazy rendering.
 - Hides any section whose heading text is exactly `Most relevant`.

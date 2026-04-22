@@ -1,5 +1,7 @@
 const TARGET_PATH = "/feed/subscriptions";
 const HIDDEN_ATTRIBUTE = "data-yt-most-relevant-hidden";
+const STORAGE_KEY = "enabled";
+let extensionEnabled = true;
 
 function normalizeText(value) {
   return value.replace(/\s+/g, " ").trim().toLowerCase();
@@ -48,7 +50,7 @@ function hideMatchingSections() {
 }
 
 function applyVisibility() {
-  if (!isSubscriptionsPage()) {
+  if (!extensionEnabled || !isSubscriptionsPage()) {
     document
       .querySelectorAll(`[${HIDDEN_ATTRIBUTE}]`)
       .forEach((section) => section.removeAttribute(HIDDEN_ATTRIBUTE));
@@ -72,6 +74,13 @@ function scheduleApplyVisibility() {
   });
 }
 
+function loadSettings() {
+  chrome.storage.sync.get({ [STORAGE_KEY]: true }, (result) => {
+    extensionEnabled = result[STORAGE_KEY];
+    scheduleApplyVisibility();
+  });
+}
+
 const observer = new MutationObserver(() => {
   scheduleApplyVisibility();
 });
@@ -84,4 +93,13 @@ observer.observe(document.documentElement, {
 window.addEventListener("yt-navigate-finish", scheduleApplyVisibility);
 window.addEventListener("popstate", scheduleApplyVisibility);
 
-scheduleApplyVisibility();
+chrome.storage.onChanged.addListener((changes, areaName) => {
+  if (areaName !== "sync" || !changes[STORAGE_KEY]) {
+    return;
+  }
+
+  extensionEnabled = changes[STORAGE_KEY].newValue;
+  scheduleApplyVisibility();
+});
+
+loadSettings();
