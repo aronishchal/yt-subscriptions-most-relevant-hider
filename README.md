@@ -9,7 +9,7 @@ A small Chrome extension that hides the **Most relevant** section on the YouTube
 3. Click **Load unpacked**.
 4. Select this folder:
 
-   `/Users/nishchal/GitHub/yt-subscriptions-most-relevant-hider`
+   `~/GitHub/yt-subscriptions-most-relevant-hider`
 
 ## How it works
 
